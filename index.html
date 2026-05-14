@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Shekinah Auto Center | Mecânica de Elite no DF</title>
+    <meta
+      name="description"
+      content="Com mais de 20 anos de experiência, a Shekinah Auto Center é referência em mecânica automotiva em Santa Maria DF."
+    />
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                dark: "#050505",
+                card: "#0a0a0c",
+                accent: "#E3000F",
+                accentDark: "#b5000c",
+                silver: "#d1d5db",
+              },
+            },
+            fontFamily: {
+              display: ["Syne", "sans-serif"],
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            animation: {
+              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              glow: "glow 2s ease-in-out infinite alternate",
+            },
+            keyframes: {
+              glow: {
+                "0%": { textShadow: "0 0 2px rgba(227,0,15,0.3)" },
+                "100%": { textShadow: "0 0 12px rgba(227,0,15,0.8)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+  </head>
+  <body class="selection:bg-brand-accent selection:text-white">
+    <!-- CABEÇALHO FIXO -->
+    <header
+      class="fixed top-0 left-0 w-full z-[9999] header-solid py-3 md:py-4 px-4 md:px-12"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 md:gap-3 shrink-0">
+          <img
+            src="img/logomarca-shekinah-widescreen-dWxLWnq643IxNpaZ.jpg"
+            alt="Logo Shekinah Auto Center"
+            class="h-10 md:h-14 w-auto max-w-[140px] md:max-w-[200px] object-contain shrink-0"
+            onerror="
+              this.style.display = 'none';
+              document.getElementById('logo-fallback').style.display = 'flex';
+            "
+          />
+          <div id="logo-fallback" class="hidden items-center gap-1 shrink-0">
+            <span
+              class="font-display font-extrabold text-xl md:text-2xl tracking-tighter uppercase"
+              >SHEKINAH <span class="text-brand-accent">AUTO</span></span
+            >
+          </div>
+        </a>
+
+        <nav
+          class="hidden lg:flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-silver"
+        >
+          <a
+            href="#diferenciais"
+            class="hover:text-brand-accent transition-colors duration-300"
+            >Diferenciais</a
+          >
+          <a
+            href="#servicos"
+            class="hover:text-brand-accent transition-colors duration-300"
+            >Serviços</a
+          >
+          <a
+            href="#depoimentos"
+            class="hover:text-brand-accent transition-colors duration-300"
+            >Avaliações</a
+          >
+          <a
+            href="#contato"
+            class="hover:text-brand-accent transition-colors duration-300"
+            >Contato</a
+          >
+        </nav>
+
+        <a
+          href="https://api.whatsapp.com/send?phone=5561999441038"
+          target="_blank"
+          class="bg-brand-accent text-white px-4 md:px-6 py-2.5 md:py-3 rounded-full font-extrabold text-[10px] md:text-xs uppercase tracking-wider btn-hover flex items-center gap-2 shadow-lg shadow-brand-accent/20 shrink-0"
+        >
+          <i class="fab fa-whatsapp text-base md:text-lg"></i>
+          <span class="hidden sm:inline">Agendar Agora</span
+          ><span class="sm:hidden">Agendar</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section
+      class="relative min-h-[90vh] md:min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=2000&auto=format&fit=crop"
+          alt="Motor Premium"
+          class="w-full h-full object-cover opacity-80 grayscale scale-105"
+          id="hero-img"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/60 to-brand-dark"
+        ></div>
+      </div>
+
+      <div
+        class="relative z-10 max-w-6xl mx-auto text-center px-4 md:px-6 w-full mt-8 md:mt-0"
+      >
+        <div
+          id="hero-badge"
+          class="inline-block bg-brand-accent/15 border border-brand-accent/40 backdrop-blur-sm px-4 md:px-5 py-2 rounded-full mb-6 md:mb-8"
+        >
+          <span
+            class="text-[9px] sm:text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-white flex items-center gap-2"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"
+            ></span>
+            Referência em Santa Maria - DF
+          </span>
+        </div>
+
+        <!-- Título com responsividade controlada para nunca vazar -->
+        <h1
+          id="hero-title"
+          class="font-display text-4xl sm:text-5xl md:text-7xl lg:text-[100px] xl:text-[110px] font-extrabold tracking-tight md:tracking-tighter leading-[1.1] mb-6 md:mb-8 text-white uppercase"
+        >
+          Mecânica <br />
+          <span class="text-brand-accent animate-glow">De Elite.</span>
+        </h1>
+
+        <p
+          id="hero-sub"
+          class="text-sm sm:text-base md:text-xl text-brand-silver max-w-2xl mx-auto mb-8 md:mb-12 font-light tracking-wide leading-relaxed px-2"
+        >
+          Com mais de 20 anos de experiência, unimos trabalho artesanal de
+          especialistas e tecnologia de diagnóstico avançado.
+        </p>
+
+        <div
+          id="hero-cta"
+          class="flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <a
+            href="#contato"
+            class="w-full sm:w-auto bg-brand-accent text-white px-8 md:px-10 py-4 md:py-5 rounded-full font-extrabold text-xs md:text-sm uppercase tracking-widest btn-hover flex items-center justify-center gap-3"
+          >
+            Falar com Especialista <i class="fas fa-arrow-right"></i>
+          </a>
+          <a
+            href="#servicos"
+            class="w-full sm:w-auto bg-[#121212] px-8 md:px-10 py-4 md:py-5 rounded-full font-bold text-xs md:text-sm uppercase tracking-widest hover:bg-white/10 transition-all border border-white/10 text-center text-white"
+          >
+            Nossos Serviços
+          </a>
+        </div>
+      </div>
+    </section>
+
+   <!-- FAIXA DE AUTORIDADE (Loop Infinito Perfeito) -->
+    <section class="py-6 md:py-8 bg-brand-dark relative z-20 w-full overflow-hidden border-y border-white/5">
+      <div class="marquee-container flex w-full">
+        <!-- O segredo: width max-content e sem gap aqui, o gap fica dentro dos blocos -->
+        <div class="marquee-content flex items-center py-2">
+          
+          <!-- METADE 1 -->
+          <div class="flex items-center gap-8 md:gap-20 shrink-0 pr-8 md:pr-20">
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">20 Anos de Tradição</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Diagnóstico Avançado</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Mecânica de Elite</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Santa Maria DF</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <!-- Repetido para garantir que cubra monitores muito largos -->
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">20 Anos de Tradição</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Diagnóstico Avançado</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Mecânica de Elite</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Santa Maria DF</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+          </div>
+
+          <!-- METADE 2 (Cópia exata da Metade 1 para não dar "pulo") -->
+          <div class="flex items-center gap-8 md:gap-20 shrink-0 pr-8 md:pr-20">
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">20 Anos de Tradição</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Diagnóstico Avançado</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Mecânica de Elite</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Santa Maria DF</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <!-- Repetido para garantir que cubra monitores muito largos -->
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">20 Anos de Tradição</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Diagnóstico Avançado</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Mecânica de Elite</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+            <span class="text-2xl sm:text-4xl font-display font-black text-white/40 uppercase italic">Santa Maria DF</span>
+            <span class="text-brand-accent text-xl md:text-3xl">•</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section
+      id="diferenciais"
+      class="py-20 md:py-32 px-4 md:px-6 max-w-7xl mx-auto"
+    >
+      <div class="mb-12 md:mb-20 reveal">
+        <h2
+          class="font-display text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight md:tracking-tighter uppercase mb-4 md:mb-6 leading-[1.1]"
+        >
+          Por que escolher <br /><span class="text-brand-accent"
+            >a Shekinah?</span
+          >
+        </h2>
+        <p
+          class="text-brand-silver uppercase tracking-[0.2em] md:tracking-[0.3em] text-[10px] md:text-xs font-bold"
+        >
+          A excelência que seu veículo exige
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div
+          class="reveal glass-card p-6 md:p-10 rounded-[2rem] md:col-span-2 flex flex-col justify-between border-brand-accent/20 shadow-[0_0_20px_rgba(227,0,15,0.05)]"
+        >
+          <div
+            class="w-14 h-14 md:w-16 md:h-16 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 md:mb-8 border border-brand-accent/30"
+          >
+            <i class="fas fa-award text-2xl md:text-3xl text-brand-accent"></i>
+          </div>
+          <h3
+            class="text-2xl md:text-4xl font-display font-bold mb-3 uppercase tracking-tight md:tracking-tighter leading-[1.1]"
+          >
+            20 Anos de <br />Confiança
+          </h3>
+          <p
+            class="text-brand-silver leading-relaxed font-light text-sm md:text-lg"
+          >
+            Duas décadas sendo a referência absoluta no DF, construindo uma
+            história de transparência e resultados definitivos.
+          </p>
+        </div>
+
+        <div
+          class="reveal glass-card p-6 md:p-10 rounded-[2rem] md:col-span-2 flex flex-col justify-between"
+        >
+          <div
+            class="w-14 h-14 md:w-16 md:h-16 bg-brand-accent/10 rounded-2xl flex items-center justify-center mb-6 md:mb-8"
+          >
+            <i
+              class="fas fa-microchip text-2xl md:text-3xl text-brand-accent"
+            ></i>
+          </div>
+          <h3
+            class="text-2xl md:text-4xl font-display font-bold mb-3 uppercase tracking-tight md:tracking-tighter leading-[1.1]"
+          >
+            Diagnóstico <br />Avançado
+          </h3>
+          <p
+            class="text-brand-silver leading-relaxed font-light text-sm md:text-lg"
+          >
+            Scanners automotivos de última geração para identificar falhas
+            elétricas e de injeção com precisão cirúrgica.
+          </p>
+        </div>
+
+        <div
+          class="reveal glass-card p-6 md:p-10 rounded-[2rem] md:col-span-1 flex flex-col justify-center items-center text-center"
+        >
+          <div
+            class="text-brand-accent font-display text-5xl md:text-7xl font-black mb-2 md:mb-4 tracking-tighter"
+          >
+            100%
+          </div>
+          <p
+            class="text-[10px] md:text-xs uppercase tracking-[0.2em] font-bold text-white/50"
+          >
+            Garantia Real<br />de Serviço
+          </p>
+        </div>
+
+        <div
+          class="reveal glass-card p-6 md:p-10 rounded-[2rem] md:col-span-3 flex flex-col md:flex-row items-center gap-6 md:gap-10 overflow-hidden relative"
+        >
+          <div
+            class="w-full md:w-5/12 h-40 md:h-full min-h-[160px] md:min-h-[220px] rounded-2xl overflow-hidden relative"
+          >
+            <img
+              src="img/muscular-car-service-worker-repairing-vehicle-min-1080x675.jpg"
+              class="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              alt="Mecânica Transparente"
+              onerror="this.style.display='none'; this.parentElement.style.background='#121212';"
+            />
+          </div>
+          <div class="w-full md:w-7/12 py-2">
+            <h3
+              class="text-2xl md:text-4xl font-display font-bold mb-3 uppercase tracking-tight md:tracking-tighter leading-[1.1]"
+            >
+              Serviço Ágil &<br />Transparente
+            </h3>
+            <p
+              class="text-brand-silver leading-relaxed font-light text-sm md:text-lg mb-5"
+            >
+              Profissionais qualificados garantem serviço rápido e seguro.
+              Explicamos cada etapa do processo para você.
+            </p>
+            <div class="flex flex-wrap gap-2 md:gap-4">
+              <span
+                class="px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-white/10 text-[9px] md:text-xs font-bold uppercase tracking-wider text-white/60"
+                >Orçamento Claro</span
+              >
+              <span
+                class="px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-white/10 text-[9px] md:text-xs font-bold uppercase tracking-wider text-white/60"
+                >Sem Surpresas</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section
+      id="servicos"
+      class="py-20 md:py-32 bg-brand-card border-y border-white/5"
+    >
+      <div class="max-w-7xl mx-auto px-4 md:px-6">
+        <div
+          class="flex flex-col lg:flex-row items-start justify-between mb-12 md:mb-20 gap-6 lg:gap-12 reveal"
+        >
+          <!-- Título responsivo que encolhe de propósito no tablet (lg) para caber na div -->
+          <div class="w-full lg:w-1/2 xl:w-3/5 min-w-0">
+            <h2
+              class="font-display text-xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-7xl font-extrabold tracking-tight uppercase leading-[1.1]"
+            >
+              Soluções <br /><span class="text-brand-accent">Completas.</span>
+            </h2>
+          </div>
+          <div
+            class="w-full lg:w-1/2 xl:w-2/5 flex lg:justify-end mt-2 lg:mt-0"
+          >
+            <p
+              class="text-brand-silver font-light leading-relaxed text-sm md:text-lg lg:text-right max-w-sm"
+            >
+              Da injeção eletrônica à revisão completa, cada detalhe com
+              precisão e excelência.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+        >
+          <!-- Serviço 1 -->
+          <div
+            class="reveal group service-card glass-card rounded-[1.5rem] md:rounded-[2rem] overflow-hidden flex flex-col bg-brand-card border border-white/5 hover:border-brand-accent/40 transition-all h-[400px] md:h-[480px]"
+          >
+            <div class="h-1/2 w-full overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1635437536607-b8572f443763?q=80&w=600&auto=format"
+                class="service-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                alt="Troca de Óleo"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent"
+              ></div>
+            </div>
+            <div
+              class="p-6 md:p-8 h-1/2 flex flex-col justify-between -mt-8 relative z-10"
+            >
+              <div>
+                <i
+                  class="fas fa-oil-can text-brand-accent text-2xl md:text-3xl mb-4 block"
+                ></i>
+                <h3
+                  class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2 leading-tight"
+                >
+                  Troca de Óleo e Filtros
+                </h3>
+                <p
+                  class="text-brand-silver text-xs md:text-sm leading-relaxed font-light line-clamp-3 mt-1"
+                >
+                  Lubrificação essencial para a longevidade do motor. Óleos
+                  sintéticos e filtros de alta performance.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Serviço 2 -->
+          <div
+            class="reveal group service-card glass-card rounded-[1.5rem] md:rounded-[2rem] overflow-hidden flex flex-col bg-brand-card border border-white/5 hover:border-brand-accent/40 transition-all h-[400px] md:h-[480px]"
+          >
+            <div class="h-1/2 w-full overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=600&auto=format"
+                class="service-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                alt="Injeção Eletrônica"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent"
+              ></div>
+            </div>
+            <div
+              class="p-6 md:p-8 h-1/2 flex flex-col justify-between -mt-8 relative z-10"
+            >
+              <div>
+                <i
+                  class="fas fa-microchip text-brand-accent text-2xl md:text-3xl mb-4 block"
+                ></i>
+                <h3
+                  class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2 leading-tight"
+                >
+                  Injeção Eletrônica
+                </h3>
+                <p
+                  class="text-brand-silver text-xs md:text-sm leading-relaxed font-light line-clamp-3 mt-1"
+                >
+                  Otimização de consumo e performance do sistema eletrônico.
+                  Scanner profissional e calibração.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Serviço 3 -->
+          <div
+            class="reveal group service-card glass-card rounded-[1.5rem] md:rounded-[2rem] overflow-hidden flex flex-col bg-brand-card border border-white/5 hover:border-brand-accent/40 transition-all h-[400px] md:h-[480px]"
+          >
+            <div class="h-1/2 w-full overflow-hidden relative">
+              <img
+                src="img/freios-e-suspensao.jpg"
+                class="service-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                alt="Suspensão e Freios"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent"
+              ></div>
+            </div>
+            <div
+              class="p-6 md:p-8 h-1/2 flex flex-col justify-between -mt-8 relative z-10"
+            >
+              <div>
+                <i
+                  class="fas fa-car-side text-brand-accent text-2xl md:text-3xl mb-4 block"
+                ></i>
+                <h3
+                  class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2 leading-tight"
+                >
+                  Suspensão e Freios
+                </h3>
+                <p
+                  class="text-brand-silver text-xs md:text-sm leading-relaxed font-light line-clamp-3 mt-1"
+                >
+                  Segurança máxima em qualquer terreno. Revisão completa de
+                  pastilhas, discos e amortecedores.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Serviço 4 -->
+          <div
+            class="reveal group service-card glass-card rounded-[1.5rem] md:rounded-[2rem] overflow-hidden flex flex-col bg-brand-card border border-white/5 hover:border-brand-accent/40 transition-all h-[400px] md:h-[480px]"
+          >
+            <div class="h-1/2 w-full overflow-hidden relative">
+              <img
+                src="img/auto-eletrico.jpg"
+                class="service-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                alt="Elétrica Automotiva"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent"
+              ></div>
+            </div>
+            <div
+              class="p-6 md:p-8 h-1/2 flex flex-col justify-between -mt-8 relative z-10"
+            >
+              <div>
+                <i
+                  class="fas fa-bolt text-brand-accent text-2xl md:text-3xl mb-4 block"
+                ></i>
+                <h3
+                  class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2 leading-tight"
+                >
+                  Elétrica Automotiva
+                </h3>
+                <p
+                  class="text-brand-silver text-xs md:text-sm leading-relaxed font-light line-clamp-3 mt-1"
+                >
+                  Reparos complexos em sistemas elétricos. Diagnóstico de
+                  sensores, chicotes e alternador.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Serviço 5 -->
+          <div
+            class="reveal group service-card glass-card rounded-[1.5rem] md:rounded-[2rem] overflow-hidden flex flex-col bg-brand-card border border-white/5 hover:border-brand-accent/40 transition-all h-[400px] md:h-[480px]"
+          >
+            <div class="h-1/2 w-full overflow-hidden relative">
+              <img
+                src="img/blog-ospina1.jpg"
+                class="service-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                alt="Mecânica em Geral"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent"
+              ></div>
+            </div>
+            <div
+              class="p-6 md:p-8 h-1/2 flex flex-col justify-between -mt-8 relative z-10"
+            >
+              <div>
+                <i
+                  class="fas fa-wrench text-brand-accent text-2xl md:text-3xl mb-4 block"
+                ></i>
+                <h3
+                  class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2 leading-tight"
+                >
+                  Mecânica em Geral
+                </h3>
+                <p
+                  class="text-brand-silver text-xs md:text-sm leading-relaxed font-light line-clamp-3 mt-1"
+                >
+                  Embreagem, motor e correias. Cuidado integral com alto padrão
+                  de qualidade para o coração do carro.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Serviço 6 -->
+          <div
+            class="reveal group service-card glass-card rounded-[1.5rem] md:rounded-[2rem] overflow-hidden flex flex-col bg-brand-card border border-white/5 hover:border-brand-accent/40 transition-all h-[400px] md:h-[480px]"
+          >
+            <div class="h-1/2 w-full overflow-hidden relative">
+              <img
+                src="img/manutencao-preventiva.jpg"
+                class="service-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                alt="Revisão Preventiva"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-card to-transparent"
+              ></div>
+            </div>
+            <div
+              class="p-6 md:p-8 h-1/2 flex flex-col justify-between -mt-8 relative z-10"
+            >
+              <div>
+                <i
+                  class="fas fa-clipboard-list text-brand-accent text-2xl md:text-3xl mb-4 block"
+                ></i>
+                <h3
+                  class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2 leading-tight"
+                >
+                  Revisão Preventiva
+                </h3>
+                <p
+                  class="text-brand-silver text-xs md:text-sm leading-relaxed font-light line-clamp-3 mt-1"
+                >
+                  Check-up completo para evitar surpresas. Mais de 30 itens
+                  inspecionados com relatório técnico.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section
+      id="depoimentos"
+      class="py-20 md:py-32 px-4 md:px-6 max-w-7xl mx-auto"
+    >
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-24 items-center"
+      >
+        <div class="reveal">
+          <div class="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
+            <div class="flex text-brand-accent text-lg md:text-xl">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star-half-alt"></i>
+            </div>
+            <span
+              class="text-[10px] md:text-sm font-bold opacity-70 uppercase tracking-wider text-brand-silver"
+              >4.5/5 NO GOOGLE (85 AVALIAÇÕES)</span
+            >
+          </div>
+
+          <h2
+            class="font-display text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight uppercase mb-8 md:mb-12 leading-[1.1]"
+          >
+            A voz de quem <br /><span class="text-brand-accent">confia.</span>
+          </h2>
+
+          <div class="space-y-4 md:space-y-6">
+            <div
+              class="glass-card p-6 md:p-10 rounded-2xl md:rounded-3xl border-l-4 border-l-brand-accent"
+            >
+              <p
+                class="text-base md:text-xl font-light italic mb-4 md:mb-6 text-white/90 leading-relaxed"
+              >
+                "Explicam tudo e você entende o trabalho que está sendo feito no
+                carro."
+              </p>
+              <div class="flex items-center gap-3 md:gap-4">
+                <div
+                  class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-brand-accent/20 flex items-center justify-center font-bold text-xs md:text-sm text-white"
+                >
+                  EG
+                </div>
+                <p
+                  class="text-xs md:text-sm font-bold uppercase tracking-wider text-brand-accent"
+                >
+                  Eber Gustavo
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="glass-card p-6 md:p-10 rounded-2xl md:rounded-3xl border-l-4 border-l-brand-accent"
+            >
+              <p
+                class="text-base md:text-xl font-light italic mb-4 md:mb-6 text-white/90 leading-relaxed"
+              >
+                "Preço justo e serviço de qualidade, ganharam um cliente!"
+              </p>
+              <div class="flex items-center gap-3 md:gap-4">
+                <div
+                  class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-brand-accent/20 flex items-center justify-center font-bold text-xs md:text-sm text-white"
+                >
+                  CA
+                </div>
+                <p
+                  class="text-xs md:text-sm font-bold uppercase tracking-wider text-brand-accent"
+                >
+                  Claudio Abm1
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="reveal relative h-full min-h-[400px] md:min-h-[600px] hidden md:block"
+        >
+          <div
+            class="w-full h-full rounded-[2rem] md:rounded-[3rem] overflow-hidden border border-white/5 relative shadow-2xl"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop"
+              class="absolute inset-0 w-full h-full object-cover grayscale opacity-70"
+              alt="Carro Esportivo"
+            />
+          </div>
+          <div
+            class="absolute -bottom-6 -left-6 md:-bottom-8 md:-left-12 glass-card p-6 md:p-10 rounded-[1.5rem] md:rounded-[2rem] max-w-[260px] md:max-w-[320px] shadow-2xl z-10 border-brand-accent/20"
+          >
+            <div
+              class="w-10 h-10 md:w-12 md:h-12 bg-brand-accent text-white rounded-full flex items-center justify-center text-lg md:text-xl mb-3 md:mb-4"
+            >
+              <i class="fas fa-medal"></i>
+            </div>
+            <p
+              class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight mb-2 text-white leading-[1.1]"
+            >
+              Garantia Real
+            </p>
+            <p
+              class="text-xs md:text-sm font-light text-brand-silver leading-relaxed"
+            >
+              Segurança total para você e sua família em cada quilômetro rodado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO / CTA -->
+    <section
+      id="contato"
+      class="py-20 md:py-32 px-4 md:px-6 border-t border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto glass-card rounded-[2rem] md:rounded-[4rem] p-6 md:p-12 lg:p-20 relative overflow-hidden reveal border-brand-accent/20"
+      >
+        <div
+          class="absolute -top-20 -right-20 md:-top-40 md:-right-40 w-64 h-64 md:w-96 md:h-96 bg-brand-accent/20 rounded-full blur-[80px] md:blur-[100px] pointer-events-none"
+        ></div>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 xl:gap-16 relative z-10 items-center"
+        >
+          <div class="mb-4 md:mb-0 min-w-0">
+            <!-- Título ajustado nas proporções para não esmagar o form no breakpoint 'lg' -->
+            <h2
+              class="font-display text-3xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight uppercase leading-[1.1] mb-6 md:mb-8"
+            >
+              Pronto para <br />
+              <span class="text-brand-accent">Acelerar?</span>
+            </h2>
+            <p
+              class="text-sm md:text-xl text-brand-silver mb-8 md:mb-12 max-w-lg font-light leading-relaxed"
+            >
+              Não deixe a manutenção do seu veículo para depois. Fale com nossos
+              especialistas e receba um atendimento premium.
+            </p>
+
+            <ul class="space-y-4 md:space-y-6">
+              <li class="flex items-center gap-4 md:gap-5">
+                <div
+                  class="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/10 bg-[#121212] flex items-center justify-center shrink-0"
+                >
+                  <i
+                    class="fab fa-whatsapp text-brand-accent text-lg md:text-xl"
+                  ></i>
+                </div>
+                <div>
+                  <span
+                    class="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 block mb-0.5 md:mb-1"
+                    >Contato Direto</span
+                  >
+                  <span
+                    class="text-base md:text-lg font-medium tracking-wide block"
+                    >(61) 99944-1038</span
+                  >
+                </div>
+              </li>
+              <li class="flex items-center gap-4 md:gap-5">
+                <div
+                  class="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/10 bg-[#121212] flex items-center justify-center shrink-0"
+                >
+                  <i
+                    class="fas fa-clock text-brand-accent text-lg md:text-xl"
+                  ></i>
+                </div>
+                <div>
+                  <span
+                    class="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 block mb-0.5 md:mb-1"
+                    >Funcionamento</span
+                  >
+                  <span
+                    class="text-sm md:text-base font-medium tracking-wide block"
+                    >Seg-Sex: 8h às 18h | Sáb: 8h às 14h</span
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Formulário -->
+          <div
+            class="bg-[#050505] p-6 md:p-8 lg:p-10 rounded-[1.5rem] md:rounded-[2.5rem] border border-white/10 shadow-2xl mt-4 md:mt-0 w-full min-w-0"
+          >
+            <h3
+              class="font-bold text-base md:text-xl mb-6 md:mb-8 uppercase tracking-widest text-white border-b border-white/10 pb-3 md:pb-4"
+            >
+              Inicie seu Atendimento
+            </h3>
+            <div class="space-y-4 md:space-y-6">
+              <input
+                type="text"
+                id="waNome"
+                placeholder="Como podemos te chamar?"
+                class="w-full bg-[#121212] border border-white/5 rounded-xl md:rounded-2xl p-4 text-sm md:text-base text-white focus:border-brand-accent transition-all outline-none"
+              />
+
+             <select
+                id="waServico"
+                class="w-full bg-[#121212] border border-white/5 rounded-xl md:rounded-2xl p-4 text-sm md:text-base text-white/80 focus:border-brand-accent outline-none"
+              >
+                <option>Revisão Preventiva Geral</option>
+                <option>Diagnóstico/Scanner</option>
+                <option>Freios e Suspensão</option>
+                <option>Injeção Eletrônica</option>
+                <option>Troca de Óleo e Filtros</option>
+                <option>Elétrica Automotiva</option>
+                <option>Mecânica em Geral</option>
+              </select>
+
+
+              <button
+                onclick="enviarWhatsApp()"
+                class="w-full bg-brand-accent text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-extrabold text-xs md:text-sm uppercase tracking-widest btn-hover flex justify-center items-center gap-2 md:gap-3 mt-2 md:mt-4 shadow-lg shadow-brand-accent/20"
+              >
+                <i class="fab fa-whatsapp text-lg"></i> Enviar Mensagem
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- FOOTER -->
+    <footer class="py-12 md:py-24 px-4 md:px-6 bg-[#020202] border-t border-white/5">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+        
+        <!-- COLUNA 1: Logo, Sobre e Redes Sociais (5 colunas) -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2 md:gap-3 mb-6">
+            <img
+              src="img/logomarca-shekinah-widescreen-dWxLWnq643IxNpaZ.jpg"
+              class="h-8 md:h-10 object-contain shrink-0"
+              onerror="
+                this.style.display = 'none';
+                document.getElementById('footer-fallback').style.display = 'block';
+              "
+            />
+            <span
+              id="footer-fallback"
+              class="font-display font-extrabold text-xl md:text-2xl hidden"
+              >SHEKINAH <span class="text-brand-accent">AUTO</span></span
+            >
+          </div>
+          <p class="text-brand-silver text-xs md:text-sm max-w-sm font-light mb-6 md:mb-8 leading-relaxed">
+            Referência em mecânica automotiva no DF. Excelência, transparência e
+            alta tecnologia há mais de 20 anos.
+          </p>
+          
+          <div class="flex gap-3 md:gap-4 mt-6">
+            <!-- INSTAGRAM -->
+            <a
+              href="https://www.instagram.com/shekinah.car"
+              target="_blank"
+              class="w-10 h-10 md:w-12 md:h-12 bg-[#121212] border border-white/5 rounded-full flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:shadow-[0_0_15px_rgba(227,0,15,0.4)] transition-all duration-300 group"
+            >
+              <i class="fab fa-instagram text-white/80 group-hover:text-white text-lg"></i>
+            </a>
+
+            <!-- FACEBOOK -->
+            <a
+              href="https://www.facebook.com/shekinahautocenterdf"
+              target="_blank"
+              class="w-10 h-10 md:w-12 md:h-12 bg-[#121212] border border-white/5 rounded-full flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:shadow-[0_0_15px_rgba(227,0,15,0.4)] transition-all duration-300 group"
+            >
+              <i class="fab fa-facebook-f text-white/80 group-hover:text-white text-lg"></i>
+            </a>
+
+            <!-- WHATSAPP -->
+            <a
+              href="https://api.whatsapp.com/send?phone=5561999441038"
+              target="_blank"
+              class="w-10 h-10 md:w-12 md:h-12 bg-[#121212] border border-white/5 rounded-full flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent hover:shadow-[0_0_15px_rgba(227,0,15,0.4)] transition-all duration-300 group"
+            >
+              <i class="fab fa-whatsapp text-white/80 group-hover:text-white text-lg"></i>
+            </a>
+          </div>
+        </div> <!-- FECHAMENTO CORRETO DA COLUNA 1 -->
+
+        <!-- COLUNA 2: Localização (4 colunas) -->
+        <div class="md:col-span-4">
+          <h5 class="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.3em] text-white/30 mb-4 md:mb-6">
+            Localização
+          </h5>
+          <!-- Link com o nome exato da oficina para abrir o perfil do Google Maps -->
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Auto+Center+Shekinah+oficina+mecânica,+CL+312,+Santa+Maria,+Brasília+-+DF"
+            target="_blank"
+            class="text-sm md:text-base text-brand-silver flex items-start gap-2 md:gap-3 leading-relaxed hover:text-brand-accent transition-colors duration-300 group cursor-pointer"
+          >
+            <!-- Adicionado group-hover:animate-bounce para o ícone pular ao passar o mouse -->
+            <i class="fas fa-map-marker-alt text-brand-accent mt-1 group-hover:animate-bounce"></i>
+            <span>
+              CL 312 Em frente ao Centro Olímpico<br />
+              Lote C 02 - Santa Maria, Brasília - DF
+            </span>
+          </a>
+        </div>
+
+        <!-- COLUNA 3: Navegação (3 colunas) -->
+        <div class="md:col-span-3">
+          <h5 class="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.3em] text-white/30 mb-4 md:mb-6">
+            Navegação
+          </h5>
+          <ul class="space-y-2 md:space-y-3 font-light text-sm text-brand-silver">
+            <li>
+              <a href="#diferenciais" class="hover:text-brand-accent transition-colors">Diferenciais</a>
+            </li>
+            <li>
+              <a href="#servicos" class="hover:text-brand-accent transition-colors">Serviços</a>
+            </li>
+            <li>
+              <a href="#depoimentos" class="hover:text-brand-accent transition-colors">Avaliações</a>
+            </li>
+            <li>
+              <a href="#contato" class="hover:text-brand-accent transition-colors">Agendamento</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto mt-12 md:mt-20 pt-6 md:pt-8 border-t border-white/5 text-center flex flex-col md:flex-row justify-between items-center gap-3">
+        <p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/30">
+          © 2026 AUTO CENTER SHEKINAH. TODOS OS DIREITOS RESERVADOS.
+        </p>
+        <p class="text-[8px] md:text-[10px] font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/30">
+          SANTA MARIA - BRASÍLIA - DF
+        </p>
+      </div>
+    </footer>
+
+   <script src="script.js" defer></script>
+
+        
+  </body>
+</html>
